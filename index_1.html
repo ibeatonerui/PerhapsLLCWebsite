@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Perhaps — independent game studio</title>
+  <meta name="description" content="Perhaps LLC is a small independent game studio in Los Angeles, making Racc & Roll.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Perhaps">
+  <meta property="og:description" content="A small independent game studio in Los Angeles.">
+  <meta property="og:url" content="https://perhaps.studio/">
+  <meta property="og:image" content="https://perhaps.studio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    @font-face {
+      font-family: "Bricolage";
+      src: url("assets/bricolage.woff2") format("woff2-variations");
+      font-weight: 200 800;
+      font-stretch: 75% 100%;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #000;
+      --paper: #ecebe7;
+      --dim: #8d8b86;
+      --faint: #5c5b58;
+      --line: #262625;
+      /* Face width: fits narrow phones and short laptop screens alike */
+      --g: min(52vw, 34svh, 300px);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); scroll-behavior: smooth; }
+    body {
+      color: var(--paper);
+      font-family: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+      font-optical-sizing: auto;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 2px; }
+    img { display: block; }
+    .wrap { width: min(100% - 48px, 1080px); margin-inline: auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      padding: 18px 24px 28px;
+      display: flex; align-items: center; gap: 28px;
+      font-size: 15px;
+      background: linear-gradient(var(--ink) 45%, transparent);
+    }
+    nav a { text-decoration: none; color: var(--dim); transition: color .2s; }
+    nav a:hover { color: var(--paper); }
+    nav .mark { margin-right: auto; line-height: 0; }
+    nav .mark img { height: 30px; width: auto; }
+
+    /* ---------- Hero: the face ---------- */
+    .hero {
+      min-height: 100svh;
+      display: grid; place-content: center; justify-items: center;
+      padding: 96px 16px 72px; text-align: center;
+    }
+    .stage {
+      display: grid; justify-items: center;
+      opacity: 0; transition: opacity 1.2s ease;
+    }
+    .stage.ready { opacity: 1; }
+    .face {
+      position: relative; width: var(--g); aspect-ratio: 685 / 787;
+      cursor: pointer; user-select: none; -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .face img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+    .layer { position: absolute; inset: 0; will-change: transform; }
+    .brow-huh, .brow-idle, .body-huh { position: absolute; inset: 0; }
+    .brow-huh, .brow-idle { transform-origin: 48% 14%; }
+    .brow-huh { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+    .huh .brow-huh { transform: translateY(-9%) rotate(-7deg); transition-duration: .25s; }
+    .body-huh { transform-origin: 50% 90%; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+    .huh .body-huh { transform: rotate(-3deg) translateX(-1%); }
+    /* A small skeptical lift every so often */
+    .brow-idle { animation: idle 7s ease-in-out 2.5s infinite; }
+    @keyframes idle {
+      0%, 84%, 100% { transform: none; }
+      88%, 93%      { transform: translateY(-4%) rotate(-3deg); }
+    }
+    .name { width: calc(var(--g) * .58); height: auto; margin-top: calc(var(--g) * .2); }
+    .hero p {
+      margin-top: 28px; max-width: 40ch;
+      color: var(--dim); font-size: 18px;
+    }
+
+    /* ---------- Hand-drawn tilde between sections ---------- */
+    .tilde { width: 72px; height: auto; margin: 0 auto; opacity: .3; }
+    .tilde.r { transform: rotate(-6deg) scaleX(-1); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 112px 0 128px; scroll-margin-top: 48px; }
+    h2 {
+      font-weight: 800; font-stretch: 75%;
+      line-height: .95; letter-spacing: -0.01em;
+    }
+    .lead { color: #bdbbb6; font-size: 21px; line-height: 1.55; max-width: 36ch; }
+
+    /* The game */
+    .game h2 { font-size: clamp(64px, 13vw, 168px); margin-bottom: 48px; }
+    .game-body { display: grid; grid-template-columns: minmax(0, 1fr) 646px; gap: 56px; align-items: start; }
+    .game .lead { margin-top: 4px; }
+    .facts { margin-top: 24px; color: var(--dim); font-size: 15px; list-style: none; }
+    .facts li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .facts li:last-child { border-bottom: 1px solid var(--line); }
+    .steam iframe { display: block; width: 100%; height: 190px; border: 0; border-radius: 4px; background: #1b2838; }
+    .steam a { display: inline-block; margin-top: 14px; font-size: 15px; color: var(--dim); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .steam a:hover { color: var(--paper); }
+
+    /* About */
+    .about { text-align: center; }
+    .about h2 { font-size: clamp(44px, 7vw, 84px); margin-bottom: 28px; }
+    .about .lead { margin-inline: auto; max-width: 34ch; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--dim); margin-bottom: 18px; }
+    .email {
+      font-weight: 800; font-stretch: 75%;
+      font-size: clamp(40px, 8.5vw, 104px); line-height: 1;
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) left 100% / 0 3px no-repeat;
+      padding-bottom: 6px;
+      transition: background-size .35s ease;
+    }
+    .email:hover, .email:focus-visible { background-size: 100% 3px; }
+
+    /* ---------- Footer ---------- */
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .wordmark {
+      width: 140px; aspect-ratio: 1484 / 428;
+      background: var(--faint);
+      -webkit-mask: url("assets/wordmark.png") left center / contain no-repeat;
+      mask: url("assets/wordmark.png") left center / contain no-repeat;
+    }
+    footer .legal { text-align: right; }
+
+    @media (max-width: 1100px) {
+      .game-body { grid-template-columns: 1fr; gap: 40px; }
+      .game .lead { max-width: 44ch; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      nav { gap: 20px; padding-inline: 18px; }
+      section { padding: 80px 0 96px; }
+      .lead { font-size: 19px; }
+      .game h2 { margin-bottom: 32px; }
+      /* Steam's widget is a fixed 646px wide, so phones get a plain button instead */
+      .steam iframe { display: none; }
+      .steam a {
+        display: block; margin-top: 0; padding: 15px 20px; border-radius: 999px;
+        background: var(--paper); color: var(--ink); text-align: center;
+        font-weight: 600; text-decoration: none;
+      }
+      .steam a:hover { color: var(--ink); }
+      footer .legal { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .brow-idle { animation: none; }
+      .brow-huh, .body-huh, .stage, .email { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a class="mark" href="#top" aria-label="Perhaps, back to top"><img src="assets/glyph.png" alt=""></a>
+    <a href="#game">Game</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1 class="sr-only">Perhaps</h1>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="face" id="face">
+        <div class="layer" id="body"><div class="body-huh"><img src="assets/glyph-body.png" alt=""></div></div>
+        <div class="layer" id="brow"><div class="brow-huh"><div class="brow-idle"><img src="assets/glyph-brow.png" alt=""></div></div></div>
+      </div>
+      <img class="name" src="assets/logo-text.png" alt="">
+    </div>
+    <p>A small independent game studio in Los&nbsp;Angeles.</p>
+  </header>
+
+  <main>
+    <img class="tilde" src="assets/tilde.png" alt="">
+
+    <section id="game" class="game">
+      <div class="wrap">
+        <h2>Racc &amp; Roll</h2>
+        <div class="game-body">
+          <div>
+            <p class="lead">A co-op metal detecting hangout game. Play as a raccoon, dig up 500+ collectables on a treasure island — some with hidden stories — and build a hideout with friends.</p>
+            <ul class="facts">
+              <li>Co-op with friends</li>
+              <li>Release date to be announced</li>
+            </ul>
+          </div>
+          <div class="steam">
+            <iframe src="https://store.steampowered.com/widget/4728100/" title="Racc &amp; Roll on Steam" width="646" height="190" loading="lazy"></iframe>
+            <a href="https://store.steampowered.com/app/4728100/Racc_Roll/" target="_blank" rel="noopener">Wishlist Racc &amp; Roll on Steam ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <img class="tilde r" src="assets/tilde.png" alt="">
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2>Hello, we're Perhaps.</h2>
+        <p class="lead">We're a small independent game studio making playful experiences and exploring the unexpected possibilities of games.</p>
+      </div>
+    </section>
+
+    <img class="tilde" src="assets/tilde.png" alt="">
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p>For business, publishing and press, write to</p>
+        <a class="email" href="mailto:hello@perhaps.studio">hello@perhaps.studio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="wordmark" role="img" aria-label="Perhaps"></div>
+      <div class="legal">
+        <div>© 2026 Perhaps LLC. All rights reserved.</div>
+        <div>Los Angeles, California, USA</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const face = document.getElementById('face');
+      const body = document.getElementById('body');
+      const brow = document.getElementById('brow');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Fade the face in once every layer has loaded, so nothing pops in separately.
+      const imgs = [...stage.querySelectorAll('img')];
+      Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
+        .then(() => stage.classList.add('ready'));
+
+      // "Huh?" — poke the face and the brow shoots up.
+      let huhTimer;
+      function huh() {
+        stage.classList.remove('huh');
+        void stage.offsetWidth; // restart the transition
+        stage.classList.add('huh');
+        clearTimeout(huhTimer);
+        huhTimer = setTimeout(() => stage.classList.remove('huh'), 1300);
+      }
+      face.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') huh(); });
+      face.addEventListener('pointerdown', huh);
+
+      if (calm) return;
+
+      // The face leans toward your cursor; the brow moves a bit more.
+      let tx = 0, ty = 0, x = 0, y = 0, lastMove = 0, running = true;
+      addEventListener('pointermove', e => {
+        const r = face.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        tx = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth / 2)));
+        ty = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight / 2)));
+        lastMove = performance.now();
+      });
+      document.addEventListener('mouseleave', () => { tx = ty = 0; });
+
+      // Only animate while the face is on screen.
+      new IntersectionObserver(([e]) => {
+        const was = running; running = e.isIntersecting;
+        if (running && !was) requestAnimationFrame(tick);
+      }).observe(face);
+
+      function tick(now) {
+        if (now - lastMove > 4000) { tx *= 0.98; ty *= 0.98; } // drift home when idle
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        body.style.transform = `translate(${x * 2}%, ${y * 1.5}%) rotate(${x * 2}deg)`;
+        brow.style.transform = `translate(${x * 3.5}%, ${y * 2.5 - Math.max(0, -y) * 1.5}%) rotate(${x * 3}deg)`;
+        if (running) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
