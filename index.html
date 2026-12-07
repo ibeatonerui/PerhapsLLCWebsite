@@ -65,6 +65,18 @@
     nav a:hover { color: var(--paper); }
     nav .mark { margin-right: auto; line-height: 0; }
     nav .mark img { height: 30px; width: auto; }
+    .lang {
+      font: inherit; font-size: 14px; color: var(--paper); cursor: pointer;
+      background: none; border: 1px solid var(--faint); border-radius: 999px;
+      padding: 3px 12px; transition: border-color .2s;
+    }
+    .lang:hover { border-color: var(--paper); }
+    .lang:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+    /* Chinese: Bricolage has no Chinese characters, so use the system's Chinese face */
+    html:lang(zh) body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Bricolage", sans-serif; }
+    html:lang(zh) .game h2, html:lang(zh) .lang { font-family: "Bricolage", sans-serif; }
+    html:lang(zh) h2 { font-weight: 700; letter-spacing: 0; line-height: 1.15; }
+    html:lang(zh) .lead { line-height: 1.8; }
 
     /* ---------- Hero: the face ---------- */
     .hero {
@@ -130,19 +142,6 @@
     .about h2 { font-size: clamp(44px, 7vw, 84px); margin-bottom: 28px; }
     .about .lead { margin-inline: auto; max-width: 34ch; }
 
-    /* Contact */
-    .contact { text-align: center; }
-    .contact p { color: var(--dim); margin-bottom: 18px; }
-    .email {
-      font-weight: 800; font-stretch: 75%;
-      font-size: clamp(40px, 8.5vw, 104px); line-height: 1;
-      text-decoration: none;
-      background: linear-gradient(currentColor, currentColor) left 100% / 0 3px no-repeat;
-      padding-bottom: 6px;
-      transition: background-size .35s ease;
-    }
-    .email:hover, .email:focus-visible { background-size: 100% 3px; }
-
     /* ---------- Footer ---------- */
     footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
     footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
@@ -177,16 +176,16 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .brow-idle { animation: none; }
-      .brow-huh, .body-huh, .stage, .email { transition: none; }
+      .brow-huh, .body-huh, .stage { transition: none; }
     }
   </style>
 </head>
 <body>
   <nav aria-label="Main">
     <a class="mark" href="#top" aria-label="Perhaps, back to top"><img src="assets/glyph.png" alt=""></a>
-    <a href="#game">Game</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#game" data-t="navGame">Game</a>
+    <a href="#about" data-t="navAbout">About</a>
+    <button class="lang" id="lang" type="button"></button>
   </nav>
 
   <header class="hero" id="top">
@@ -198,7 +197,7 @@
       </div>
       <img class="name" src="assets/logo-text.png" alt="">
     </div>
-    <p>A small independent game studio in Los&nbsp;Angeles.</p>
+    <p data-t="tagline">A small independent game studio in Los&nbsp;Angeles.</p>
   </header>
 
   <main>
@@ -209,15 +208,15 @@
         <h2>Racc &amp; Roll</h2>
         <div class="game-body">
           <div>
-            <p class="lead">A co-op metal detecting hangout game. Play as a raccoon, dig up 500+ collectables on a treasure island — some with hidden stories — and build a hideout with friends.</p>
+            <p class="lead" data-t="gameLead">A co-op metal detecting hangout game. Play as a raccoon, dig up 500+ collectables on a treasure island — some with hidden stories — and build a hideout with friends.</p>
             <ul class="facts">
-              <li>Co-op with friends</li>
-              <li>Release date to be announced</li>
+              <li data-t="fact1">Co-op with friends</li>
+              <li data-t="fact2">Release date to be announced</li>
             </ul>
           </div>
           <div class="steam">
-            <iframe src="https://store.steampowered.com/widget/4728100/" title="Racc &amp; Roll on Steam" width="646" height="190" loading="lazy"></iframe>
-            <a href="https://store.steampowered.com/app/4728100/Racc_Roll/" target="_blank" rel="noopener">Wishlist Racc &amp; Roll on Steam ↗</a>
+            <iframe id="steamWidget" src="https://store.steampowered.com/widget/4728100/?l=english" title="Racc &amp; Roll on Steam" width="646" height="190" loading="lazy"></iframe>
+            <a id="steamLink" href="https://store.steampowered.com/app/4728100/Racc_Roll/?l=english" target="_blank" rel="noopener" data-t="steamLink">Wishlist Racc &amp; Roll on Steam ↗</a>
           </div>
         </div>
       </div>
@@ -227,32 +226,82 @@
 
     <section id="about" class="about">
       <div class="wrap">
-        <h2>Hello, we're Perhaps.</h2>
-        <p class="lead">We're a small independent game studio making playful experiences and exploring the unexpected possibilities of games.</p>
+        <h2 data-t="aboutTitle">Hello, we're Perhaps.</h2>
+        <p class="lead" data-t="aboutLead">We're a small independent game studio making playful experiences and exploring the unexpected possibilities of games.</p>
       </div>
     </section>
 
-    <img class="tilde" src="assets/tilde.png" alt="">
-
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <p>For business, publishing and press, write to</p>
-        <a class="email" href="mailto:hello@perhaps.studio">hello@perhaps.studio</a>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <div class="wordmark" role="img" aria-label="Perhaps"></div>
       <div class="legal">
-        <div>© 2026 Perhaps LLC. All rights reserved.</div>
-        <div>Los Angeles, California, USA</div>
+        <div data-t="copyright">© 2026 Perhaps LLC. All rights reserved.</div>
+        <div data-t="place">Los Angeles, California, USA</div>
       </div>
     </div>
   </footer>
 
   <script>
+    // English / Chinese switch. Steam's preview and link follow the page language.
+    (() => {
+      const T = {
+        en: {
+          title: 'Perhaps — independent game studio',
+          navGame: 'Game', navAbout: 'About',
+          tagline: 'A small independent game studio in Los\u00a0Angeles.',
+          gameLead: 'A co-op metal detecting hangout game. Play as a raccoon, dig up 500+ collectables on a treasure island — some with hidden stories — and build a hideout with friends.',
+          fact1: 'Co-op with friends', fact2: 'Release date to be announced',
+          steamLink: 'Wishlist Racc & Roll on Steam ↗',
+          aboutTitle: "Hello, we're Perhaps.",
+          aboutLead: "We're a small independent game studio making playful experiences and exploring the unexpected possibilities of games.",
+          copyright: '© 2026 Perhaps LLC. All rights reserved.',
+          place: 'Los Angeles, California, USA',
+          toggle: '中文', toggleLabel: 'Switch to Chinese', steam: 'english'
+        },
+        zh: {
+          title: 'Perhaps — 独立游戏工作室',
+          navGame: '游戏', navAbout: '关于',
+          tagline: '一家位于洛杉矶的小型独立游戏工作室。',
+          gameLead: '一款合作金属探测休闲游戏。扮演一只浣熊，在宝藏岛上挖出 500 多件收藏品——其中一些藏着故事——再和朋友们一起搭建秘密基地。',
+          fact1: '可与好友合作', fact2: '发售日期待定',
+          steamLink: '在 Steam 上将《Racc & Roll》加入愿望单 ↗',
+          aboutTitle: '你好，我们是 Perhaps。',
+          aboutLead: '我们是一家小型独立游戏工作室，制作好玩的游戏体验，探索游戏中意想不到的可能。',
+          copyright: '© 2026 Perhaps LLC. 保留所有权利。',
+          place: '美国加利福尼亚州洛杉矶',
+          toggle: 'EN', toggleLabel: '切换到英文', steam: 'schinese'
+        }
+      };
+      const btn = document.getElementById('lang');
+      const widget = document.getElementById('steamWidget');
+      const link = document.getElementById('steamLink');
+
+      function setLang(lang) {
+        const t = T[lang];
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = t.title;
+        document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+        btn.textContent = t.toggle;
+        btn.setAttribute('aria-label', t.toggleLabel);
+        btn.lang = lang === 'zh' ? 'en' : 'zh-Hans';
+        const w = 'https://store.steampowered.com/widget/4728100/?l=' + t.steam;
+        if (widget.src !== w) widget.src = w;
+        link.href = 'https://store.steampowered.com/app/4728100/Racc_Roll/?l=' + t.steam;
+      }
+
+      let saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      const start = saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+      setLang(start);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.lang === 'en' ? 'zh' : 'en';
+        setLang(next);
+        try { localStorage.setItem('lang', next); } catch (e) {}
+      });
+    })();
+
     (() => {
       const stage = document.getElementById('stage');
       const face = document.getElementById('face');
